@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PashuVaani - AI Tele-Veterinary & Animal Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-deep-green: #08765B;
+      --primary-green: #0E8F6D;
+      --teal: #16A6A0;
+      --bright-aqua: #39C9C2;
+      --fresh-lime: #A8E63B;
+      --soft-mint: #DDF5EC;
+      --light-mint-bg: #EFFAF5;
+      --app-bg: #F8FAF9;
+      --card-white: #FFFFFF;
+      --primary-text: #1E2933;
+      --secondary-text: #667085;
+      --border-divider: #E5ECE9;
+      --soft-yellow: #F6D365;
+      --emergency-red: #E74C3C;
+      --main-gradient: linear-gradient(135deg, #08765B 0%, #16A6A0 55%, #39C9C2 100%);
+      --brand-gradient: linear-gradient(90deg, #08765B 0%, #A8E63B 50%, #39C9C2 100%);
+      --glow-shadow: 0 8px 24px rgba(57, 201, 194, 0.25);
+      --card-shadow: 0 4px 16px rgba(30, 41, 51, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #0d151c;
+      color: var(--primary-text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Mobile Container Simulator */
+    .mobile-frame {
+      width: 100%;
+      max-width: 430px;
+      height: 880px;
+      background: var(--app-bg);
+      border-radius: 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      border: 12px solid #1a2530;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Notch Status Bar */
+    .status-bar {
+      height: 44px;
+      background: var(--card-white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--primary-text);
+      z-index: 10;
+    }
+
+    /* App Header */
+    .app-header {
+      background: var(--card-white);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      background: var(--brand-gradient);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--primary-deep-green);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--secondary-text);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--light-mint-bg);
+      border: 1px solid var(--border-divider);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Scrollable Content Body */
+    .app-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+    }
+
+    /* Views container */
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    /* Hero Banner Gopu AI */
+    .gopu-hero-card {
+      background: var(--main-gradient);
+      border-radius: 20px;
+      padding: 20px;
+      color: white;
+      box-shadow: var(--glow-shadow);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gopu-hero-card::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 130px;
+      height: 130px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--fresh-lime);
+      color: var(--primary-deep-green);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 12px;
+      opacity: 0.9;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      max-width: 80%;
+    }
+
+    .cta-btn-light {
+      background: white;
+      color: var(--primary-deep-green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .gopu-mascot-icon {
+      position: absolute;
+      right: 16px;
+      top: 20px;
+      font-size: 52px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+    }
+
+    /* SOS Emergency Quick Card */
+    .emergency-card {
+      background: #FDF2F2;
+      border: 1.5px solid var(--emergency-red);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .sos-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--emergency-red);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+    }
+
+    .sos-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emergency-red);
+    }
+
+    .sos-sub {
+      font-size: 11px;
+      color: var(--secondary-text);
+    }
+
+    /* Section Heading */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-text);
+    }
+
+    .section-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-deep-green);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Animals Horizontal Selector */
+    .animals-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .animal-avatar-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 68px;
+    }
+
+    .avatar-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--light-mint-bg);
+      border: 2px solid var(--border-divider);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      position: relative;
+    }
+
+    .animal-avatar-card.active .avatar-circle {
+      border-color: var(--fresh-lime);
+      box-shadow: 0 0 0 3px rgba(168, 230, 59, 0.4);
+      background: var(--soft-mint);
+    }
+
+    .animal-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-text);
+    }
+
+    .animal-type {
+      font-size: 10px;
+      color: var(--secondary-text);
+    }
+
+    /* Grid Services Cards */
+    .grid-services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-divider);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .service-card:active {
+      transform: scale(0.97);
+    }
+
+    .service-icon {
+      font-size: 24px;
+    }
+
+    .service-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-text);
+    }
+
+    .service-desc {
+      font-size: 11px;
+      color: var(--secondary-text);
+    }
+
+    /* Doctor Card */
+    .doc-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-divider);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .doc-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--soft-mint);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+    }
+
+    .doc-info {
+      flex: 1;
+    }
+
+    .doc-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .doc-spec {
+      font-size: 11px;
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+
+    .doc-meta {
+      font-size: 11px;
+      color: var(--secondary-text);
+      margin-top: 2px;
+    }
+
+    .book-btn {
+      background: var(--primary-deep-green);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Gopu AI Chat Interface UI */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-messages {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-bottom: 12px;
+    }
+
+    .msg-bubble {
+      max-width: 80%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+      box-shadow: var(--card-shadow);
+    }
+
+    .msg-bubble.user {
+      align-self: flex-end;
+      background: var(--main-gradient);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bubble.ai {
+      align-self: flex-start;
+      background: var(--card-white);
+      color: var(--primary-text);
+      border: 1px solid var(--border-divider);
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai-sender-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary-green);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-divider);
+      background: var(--app-bg);
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border-divider);
+      background: var(--card-white);
+      outline: none;
+      font-size: 13px;
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--main-gradient);
+      color: white;
+      border: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      height: 68px;
+      background: var(--card-white);
+      border-top: 1px solid var(--border-divider);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 10px;
+      z-index: 10;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--secondary-text);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      flex: 1;
+
+    .nav-item.active {
+      color: var(--primary-deep-green);
+      font-weight: 800;
+    }
+
+    .nav-icon {
+      font-size: 22px;
+    }
+
+    /* Responsive Mobile Screen Simulator Center Container */
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+      }
+      .mobile-frame {
+        border-radius: 0;
+        border: none;
+        height: 100vh;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Screen Shell -->
+  <div class="mobile-frame">
+    
+    <!-- Top System Status Bar -->
+    <div class="status-bar">
+      <span>09:41</span>
+      <span>📶 5G 🔋 100%</span>
+    </div>
+
+    <!-- App Main Header -->
+    <div class="app-header">
+      <div class="brand-logo-wrap">
+        <div class="brand-avatar">🐮</div>
+        <div>
+          <div class="brand-title">PashuVaani</div>
+          <div class="brand-subtitle">Anand, Gujarat 📍</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="icon-btn" onclick="openEmergencyModal()">🚨</div>
+        <div class="icon-btn" onclick="showNotificationAlert()">🔔</div>
+      </div>
+    </div>
+
+    <!-- App Body Content Container -->
+    <div class="app-body">
+      
+      <!-- TAB 1: HOME DASHBOARD -->
+      <div id="tab-home" class="tab-view active">
+        
+        <!-- Hero Gopu AI Banner -->
+        <div class="gopu-hero-card" onclick="switchTab('gopu')">
+          <div class="badge-tag">✨ GOPU AI ASSISTANT</div>
+          <div class="hero-title">Ask Gopu AI About Animal Health</div>
+          <div class="hero-desc">Diagnose symptoms, milk yield tips & feed dosage in Hindi/Gujarati/English.</div>
+          <button class="cta-btn-light">Start AI Chat 🐮 ➔</button>
+          <div class="gopu-mascot-icon">🐮</div>
+        </div>
+
+        <!-- Emergency Call Button Card -->
+        <div class="emergency-card" onclick="openEmergencyModal()">
+          <div class="sos-icon">📞</div>
+          <div>
+            <div class="sos-title">24/7 Emergency Vet SOS</div>
+            <div class="sos-sub">Tap for 1-click hotline connect & ambulance</div>
+          </div>
+        </div>
+
+        <!-- Registered Animals Bar -->
+        <div class="section-header">
+          <div class="section-title">My Animals & Livestock</div>
+          <a class="section-link" onclick="alert('Opening Register Animal Form...')">+ Add Animal</a>
+        </div>
+        <div class="animals-scroll">
+          <div class="animal-avatar-card active" onclick="showAnimalProfile('Gauri 🐮', 'Holstein Cow', '4 Yrs')">
+            <div class="avatar-circle">🐮</div>
+            <div class="animal-name">Gauri</div>
+            <div class="animal-type">Cow</div>
+          </div>
+          <div class="animal-avatar-card" onclick="showAnimalProfile('Sheru 🐶', 'German Shepherd', '2 Yrs')">
+            <div class="avatar-circle">🐶</div>
+            <div class="animal-name">Sheru</div>
+            <div class="animal-type">Dog</div>
+          </div>
+          <div class="animal-avatar-card" onclick="showAnimalProfile('Moti 🦬', 'Murrah Buffalo', '5 Yrs')">
+            <div class="avatar-circle">🦬</div>
+            <div class="animal-name">Moti</div>
+            <div class="animal-type">Buffalo</div>
+          </div>
+          <div class="animal-avatar-card" onclick="showAnimalProfile('Chetak 🐴', 'Marwari Horse', '3 Yrs')">
+            <div class="avatar-circle">🐴</div>
+            <div class="animal-name">Chetak</div>
+            <div class="animal-type">Horse</div>
+          </div>
+        </div>
+
+        <!-- Tele-Vet Services Grid -->
+        <div class="section-header">
+          <div class="section-title">Tele-Vet Services</div>
+        </div>
+        <div class="grid-services">
+          <div class="service-card" onclick="switchTab('consult')">
+            <div class="service-icon">🩺</div>
+            <div class="service-title">Video Consult</div>
+            <div class="service-desc">Instant call with certified Vet</div>
+          </div>
+          <div class="service-card" onclick="switchTab('consult')">
+            <div class="service-icon">👨‍⚕️</div>
+            <div class="service-title">Vet Team</div>
+            <div class="service-desc">Browse local specialists</div>
+          </div>
+          <div class="service-card" onclick="switchTab('pharmacy')">
+            <div class="service-icon">💊</div>
+            <div class="service-title">Pharmacy</div>
+            <div class="service-desc">Feed, minerals & vaccines</div>
+          </div>
+          <div class="service-card" onclick="alert('Opening Vaccination Schedule...')">
+            <div class="service-icon">💉</div>
+            <div class="service-title">Vaccination</div>
+            <div class="service-desc">FMD & Rabies reminders</div>
+          </div>
+        </div>
+
+        <!-- Featured Doctors -->
+        <div class="section-header">
+          <div class="section-title">Featured Specialists</div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-img">👨‍⚕️</div>
+          <div class="doc-info">
+            <div class="doc-name">Dr. Ramesh Patel</div>
+            <div class="doc-spec">Cattle & Dairy Specialist</div>
+            <div class="doc-meta">14 Yrs Exp • 4.9 ⭐ (1,240)</div>
+          </div>
+          <button class="book-btn" onclick="bookVet('Dr. Ramesh Patel')">Book</button>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: GOPU AI CHAT -->
+      <div id="tab-gopu" class="tab-view">
+        <div class="section-header">
+          <div class="section-title">🐮 Gopu AI Assistant</div>
+          <span style="font-size: 11px; color: var(--primary-green); font-weight: 700;">🟢 Online 24/7</span>
+        </div>
+        <div class="chat-container">
+          <div class="chat-messages" id="chatList">
+            <div class="msg-bubble ai">
+              <div class="ai-sender-tag">🐮 Gopu AI Assistant</div>
+              Namaste! I am Gopu AI 🐮. Ask me any health symptom, milk yield query, or feed recommendation for your cattle/pets!
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Describe symptoms e.g. Cow has high fever..." onkeypress="handleEnter(event)">
+            <button class="send-btn" onclick="sendChatMessage()">➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CONSULTATION & VIDEO CALL -->
+      <div id="tab-consult" class="tab-view">
+        <div class="section-header">
+          <div class="section-title">Tele-Vet Consultations</div>
+        </div>
+        <div class="gopu-hero-card" style="background: var(--brand-gradient);">
+          <div class="badge-tag" style="background: white;">⚡ INSTANT CONNECT</div>
+          <div class="hero-title">Live Video Consultation</div>
+          <div class="hero-desc">Connect with an available Livestock Vet in under 3 minutes.</div>
+          <button class="cta-btn-light" onclick="startVideoCall()">Start Video Call • ₹350</button>
+        </div>
+        <div class="doc-card">
+          <div class="doc-img">👩‍⚕️</div>
+          <div class="doc-info">
+            <div class="doc-name">Dr. Ananya Sharma</div>
+            <div class="doc-spec">Small Animal Specialist</div>
+            <div class="doc-meta">9 Yrs Exp • 4.8 ⭐</div>
+          </div>
+          <button class="book-btn" onclick="bookVet('Dr. Ananya Sharma')">Book</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: PHARMACY STORE -->
+      <div id="tab-pharmacy" class="tab-view">
+        <div class="section-header">
+          <div class="section-title">Pashu Pharmacy & Feed</div>
+        </div>
+        <div class="grid-services">
+          <div class="service-card" onclick="addToCart('PashuMinerals Forte (1kg)', 320)">
+            <div class="service-icon">💊</div>
+            <div class="service-title">PashuMinerals Forte</div>
+            <div class="service-desc">Chelated minerals for milk yield</div>
+            <div style="font-weight: 800; color: var(--primary-deep-green); margin-top: 4px;">₹320</div>
+          </div>
+          <div class="service-card" onclick="addToCart('Calcium Gel 300ml', 250)">
+            <div class="service-icon">🧪</div>
+            <div class="service-title">Calcium Boost Gel</div>
+            <div class="service-desc">Post-calving milk fever gel</div>
+            <div style="font-weight: 800; color: var(--primary-deep-green); margin-top: 4px;">₹250</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PROFILE -->
+      <div id="tab-profile" class="tab-view">
+        <div class="doc-card" style="background: var(--light-mint-bg);">
+          <div class="doc-img">👨‍🌾</div>
+          <div class="doc-info">
+            <div class="doc-name">Rajesh Kumar</div>
+            <div class="doc-spec">Farmer / Cattle Owner</div>
+            <div class="doc-meta">Anand District, Gujarat</div>
+          </div>
+        </div>
+        <div class="service-card" onclick="alert('Language changed to Gujarati / Hindi')">
+          <div class="service-title">🌐 App Language</div>
+          <div class="service-desc">English / हिंदी / ગુજરાતી</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="nav-bar">
+      <div class="nav-item active" onclick="switchTab('home', this)">
+        <div class="nav-icon">🏠</div>
+        <div>Home</div>
+      </div>
+      <div class="nav-item" onclick="switchTab('gopu', this)">
+        <div class="nav-icon">🐮</div>
+        <div>Gopu AI</div>
+      </div>
+      <div class="nav-item" onclick="switchTab('consult', this)">
+        <div class="nav-icon">📹</div>
+        <div>Consult</div>
+      </div>
+      <div class="nav-item" onclick="switchTab('pharmacy', this)">
+        <div class="nav-icon">🛒</div>
+        <div>Pharmacy</div>
+      </div>
+      <div class="nav-item" onclick="switchTab('profile', this)">
+        <div class="nav-icon">👤</div>
+        <div>Profile</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tabName, el) {
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+
+      if (el) {
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        el.classList.add('active');
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatList = document.getElementById('chatList');
+      
+      // User message
+      const userBubble = document.createElement('div');
+      userBubble.className = 'msg-bubble user';
+      userBubble.innerText = text;
+      chatList.appendChild(userBubble);
+
+      input.value = '';
+      chatList.scrollTop = chatList.scrollHeight;
+
+      // Simulated AI response
+      setTimeout(() => {
+        const aiBubble = document.createElement('div');
+        aiBubble.className = 'msg-bubble ai';
+        aiBubble.innerHTML = `<div class="ai-sender-tag">🐮 Gopu AI Assistant</div>
+        Namaste! For your query "${text}", please ensure clean water and shade for the animal. If fever exceeds 103°F, I recommend connecting with Dr. Ramesh Patel via Video Consult!`;
+        chatList.appendChild(aiBubble);
+        chatList.scrollTop = chatList.scrollHeight;
+      }, 800);
+    }
+
+    function handleEnter(e) {
+      if (e.key === 'Enter') sendChatMessage();
+    }
+
+    function openEmergencyModal() {
+      alert('🚨 Calling PashuVaani 24/7 Hotline: 1800-999-PASHU (7274)\nConnecting you to emergency veterinary ambulance...');
+    }
+
+    function showNotificationAlert() {
+      alert('🔔 Reminder: Gauri 🐮 is due for FMD Booster Vaccination tomorrow at 10:00 AM!');
+    }
+
+    function showAnimalProfile(name, breed, age) {
+      alert(`🐮 Animal Passport Profile:\nName: ${name}\nBreed: ${breed}\nAge: ${age}\nRFID Tag: IN-GUJ-8849-2041\nStatus: Healthy & Lactating`);
+    }
+
+    function bookVet(docName) {
+      alert(`✅ Consultation Booked with ${docName}!\nDate: Tomorrow 10:30 AM\nFee: ₹350`);
+    }
+
+    function startVideoCall() {
+      alert('🎥 Launching Tele-Vet Video Stream with Dr. Ramesh Patel...\nCamera & Microphone connected.');
+    }
+
+    function addToCart(item, price) {
+      alert(`🛒 Added ${item} (₹${price}) to your Pharmacy Cart!`);
+    }
+  </script>
+</body>
+</html>
